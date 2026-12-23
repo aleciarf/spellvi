@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bé học tiếng Việt</title><meta name="description" content="Học ghép âm, luyện đọc và khám phá tiếng Việt qua hình ảnh và trò chơi.">
+<link rel="stylesheet" href="playroom.css"><link rel="stylesheet" href="learn.css"><link rel="stylesheet" href="color.css"><link rel="stylesheet" href="device.css">
+</head>
+<body>
+<main>
+<header class="topbar">
+<button id="brand-home" class="brand" aria-label="Về trang chủ"><span class="brand-mark">á</span><span>Bé học tiếng Việt</span></button>
+<button id="map-link" class="points"><span aria-hidden="true">★</span><span id="header-progress">0/3 chủ đề</span></button>
+</header>
+<div class="main-content">
+<section class="view" id="menu">
+<h1 class="welcome">Chào bé! <em>Cùng chơi nào.</em></h1>
+<h2 class="section-title">Hoạt động hôm nay</h2>
+<div id="modes" class="activity-row" aria-label="Hoạt động"></div>
+<h2 class="section-title topic-heading">Khám phá thêm</h2>
+<div id="topics" class="topic-row" aria-label="Chủ đề"></div>
+<button class="progress-strip" id="menu-map"><span>Hành trình của bé</span><span class="track"><span id="menu-progress-fill"></span></span><strong id="menu-progress-count">0/3</strong><span class="journey-star" aria-hidden="true">★</span></button>
+<div class="device-entry"><button id="device-open" type="button" class="device-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 17h6M12 7v6m-3-3 3 3 3-3"/></svg>Dữ liệu của bé</button></div>
+</section>
+<section class="view panel learn-view" id="learn" hidden>
+<div class="toolbar"><button class="back" id="learn-back">Trang chủ</button><h2>Học ghép âm</h2><span class="mini-star" aria-hidden="true">✦</span></div>
+<div id="learn-pick"><h3>Chọn phụ âm đầu</h3><div class="onset-picker" id="onset-picker" aria-label="Phụ âm đầu"></div><div id="onset-extra"></div></div>
+<div class="learn-chart" id="learn-chart" hidden>
+<div class="learn-chart-head" aria-label="Điều khiển bảng ghép vần"><button id="learn-chart-back" type="button">Đổi phụ âm</button><span id="learn-current"></span><button id="learn-simple" type="button" aria-pressed="true">Vần đơn</button><button id="learn-all" type="button" aria-pressed="false">Tất cả vần</button></div>
+<p class="learn-subtitle">Chạm vào một ô để nghe đọc và đánh vần.</p><p id="learn-feedback" role="status"></p>
+<div class="learn-graph" id="learn-graph" aria-label="Sơ đồ ghép vần và dấu thanh"><svg id="learn-links" class="learn-links" aria-hidden="true" focusable="false"><defs><marker id="learn-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="currentColor"></path></marker></defs><g id="learn-edges"></g></svg><div id="learn-onset" class="learn-root"></div><div class="learn-grid" id="learn-grid"></div></div>
+</div>
+</section>
+<section class="view panel" id="game" hidden>
+<div class="toolbar"><button id="back" class="back">Chủ đề</button><h2>Luyện ghép tiếng</h2><span id="word-count" class="count" aria-label="Số từ"></span></div>
+<div class="game-body"><div class="board">
+<div class="prompt-scene"><div class="card"><div class="clue word-art" role="img"></div><strong></strong><div class="tools" aria-label="Trợ giúp"><button id="hear" type="button" aria-label="Nghe từ" title="Nghe từ"><img src="art/volume.svg" alt=""></button><button id="hint" type="button" aria-label="Xem cách ghép" title="Xem cách ghép"><img src="art/letter-case.svg" alt=""></button></div></div></div>
+<div class="spelling-board"><p class="instruction">Chạm chữ rồi chạm ô, hoặc kéo vào ô</p><div class="bank" aria-label="Chữ lựa chọn"></div><div class="slots" aria-label="Ô trả lời"></div><p class="status" role="status"></p></div>
+</div></div>
+</section>
+<section class="view panel" id="challenge" hidden>
+<div class="toolbar"><button id="challenge-back" class="back">Trang chủ</button><h2>Thử thách</h2><span id="quiz-count" class="count"></span></div><div class="quiz-topics" id="quiz-topics" aria-label="Chủ đề thử thách"></div>
+<div id="quiz-body" class="quiz-body"></div><p id="quiz-feedback" role="status"></p>
+</section>
+<section class="view panel" id="color" hidden>
+<div class="toolbar"><button class="back" id="color-back">Trang chủ</button><h2>Tô màu</h2><span class="count" id="color-count"></span></div>
+<div id="color-gallery"><div id="color-intro"></div><div id="color-list"></div></div>
+<div id="color-editor" hidden>
+<div class="color-workspace">
+  <div class="color-paper"><div class="color-wordrow"><span class="color-word" id="color-word"></span><button id="color-hear" class="quiz-audio" aria-label="Nghe từ"><img src="art/volume.svg" alt=""></button></div><canvas id="color-canvas" width="500" height="463" aria-label="Tranh tô màu"></canvas></div>
+  <aside class="color-controls"><h3>Chọn màu</h3><div class="color-palette" id="color-palette"></div>
+  <div id="color-tools" class="color-tools"><button data-tool="fill" aria-pressed="true">Đổ màu</button><button data-tool="brush" aria-pressed="false">Bút màu</button><button data-tool="erase" aria-pressed="false">Tẩy</button></div>
+  <label class="brush-label" for="brush-size">Cỡ bút <input id="brush-size" type="range" min="5" max="50" value="18"></label>
+  <div class="color-actions"><button id="color-undo" class="secondary" disabled>↶ Hoàn tác</button><button id="color-clear" class="secondary">Làm lại</button></div>
+  <button id="color-done" class="primary">Xong ✓</button><p id="color-status" role="status"></p>
+  </aside>
+</div></div>
+</section>
+<section class="view panel device-view" id="device" hidden>
+<div class="toolbar"><button id="device-back" class="back">Trang chủ</button><h2>Dữ liệu của bé</h2><span class="count">Thiết bị này</span></div>
+<div class="device-layout">
+  <section class="device-summary">
+    <h3>Tiến độ của bé</h3>
+    <div class="device-stat"><span>Chủ đề đã hoàn thành</span><strong id="device-topics">0/3</strong></div>
+    <div class="device-stat"><span>Từ đã học</span><strong id="device-learned">0/15</strong></div>
+    <div class="device-stat"><span>Tranh đã lưu</span><strong id="device-art">0/15</strong></div>
+    <p id="device-storage-status" class="device-storage-status" role="status"></p>
+    <button class="primary" id="device-save">Lưu trên thiết bị</button>
+  </section>
+  <section class="device-transfer">
+    <h3>Sao lưu dữ liệu</h3>
+    <p>Tải bản sao để giữ tiến độ và tranh tô màu khi đổi trình duyệt hoặc thiết bị.</p>
+    <button class="secondary" id="device-export">Tải bản sao (.json)</button>
+    <h3>Khôi phục dữ liệu</h3>
+    <p>Chọn bản sao đã tải trước đó. Dữ liệu hiện tại sẽ được thay thế khi xác nhận.</p>
+    <input id="device-file" type="file" accept=".json,application/json" hidden>
+    <button class="secondary" id="device-import">Chọn bản sao</button>
+    <div class="device-confirm" id="device-confirm" hidden>
+      <p id="device-preview"></p>
+      <div class="device-confirm-actions"><button class="primary" id="device-restore">Khôi phục</button><button class="secondary" id="device-cancel">Hủy</button></div>
+    </div>
+    <p id="device-transfer-status" role="status"></p>
+  </section>
+</div>
+</section>
+<section class="view panel" id="map" hidden>
+<div class="toolbar"><button id="map-back" class="back">Trang chủ</button><h2>Hành trình của bé</h2><span id="map-progress" class="count"></span></div>
+<div class="journey-layout"><div class="journey-art art art3" aria-hidden="true"></div><div id="journey-steps" class="journey-steps"></div></div><p id="map-message" role="status"></p><div class="map-actions"><button id="treasure" class="primary" hidden>Nhận phần thưởng</button><button id="next-map" class="secondary" hidden>Hành trình tiếp theo</button></div>
+</section>
+</div>
+<nav class="bottomnav" aria-label="Điều hướng">
+<button id="nav-home" data-view="menu"><span class="nav-icon" style="--icon-bg:#f8d27d">⌂</span><span>Trang chủ</span></button>
+<button id="nav-learn" data-view="learn"><span class="nav-icon" style="--icon-bg:#c5ceeb">Aa</span><span>Học</span></button>
+<button id="nav-practice" data-view="game"><span class="nav-icon" style="--icon-bg:#b4c99b">✎</span><span>Luyện</span></button>
+<button id="nav-challenge" data-view="challenge"><span class="nav-icon" style="--icon-bg:#f3bdd4">✧</span><span>Chơi</span></button>
+<button id="nav-color" data-view="color"><span class="nav-icon" style="--icon-bg:#f9dfa8">✿</span><span>Tô màu</span></button>
+</nav>
+</main>
+<audio id="voice"></audio>
+<script src="learn.js" defer></script><script src="game.js" defer></script><script src="learn-view.js" defer></script><script src="color.js" defer></script><script src="device.js" defer></script>
+<dialog id="reward-dialog" aria-labelledby="reward"><form method="dialog"><button type="submit" aria-label="Đóng">×</button></form><h2>Chúc mừng bé!</h2><p>Phần thưởng của bé</p><p id="reward"></p></dialog>
+</body></html>

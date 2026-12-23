@@ -1,0 +1,18 @@
+.device-entry{display:flex;justify-content:flex-end;margin-top:9px}
+.device-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#e4e1ee;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:800;background:#504d72}
+.device-link svg{width:21px;height:21px;flex:none}
+.device-link:hover{background:#615e82}
+.device-layout{max-width:880px;margin:8px auto 15px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.device-summary,.device-transfer{background:#f3f1fa;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.device-summary h3,.device-transfer h3{font-size:21px;line-height:1.2}
+.device-stat{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border-radius:12px;padding:12px 14px;font-size:15px}
+.device-stat strong{color:#514e85;font-size:23px;white-space:nowrap}
+.device-storage-status{font-size:14px;line-height:1.5;color:#42663d;min-height:22px}
+.device-transfer>p{font-size:15px;line-height:1.5;color:#625e7b}
+.device-transfer h3:not(:first-child){margin-top:8px}
+.device-transfer .secondary{background:#e2def3}
+.device-confirm{display:flex;flex-direction:column;gap:10px;background:#fff2cf;border-radius:12px;padding:13px;font-size:14px;line-height:1.5}
+.device-confirm-actions{display:flex;flex-wrap:wrap;gap:8px}
+#device-transfer-status{min-height:20px;color:#42663d}
+#device-transfer-status[data-error=true],.device-storage-status[data-error=true]{color:#a13f55}
+@media(max-width:650px){.device-layout{grid-template-columns:1fr;gap:14px}.device-summary,.device-transfer{padding:18px;gap:12px}.device-link{font-size:13px}.device-view .toolbar h2{font-size:19px}}
