@@ -1,7 +1,8 @@
 const colorStorage='word-fort-color-art-v1';
 let colorArt={};try{colorArt=JSON.parse(localStorage.getItem(colorStorage)||'{}')||{};}catch{}
-const colorSheet=new Image();colorSheet.src='art/vocabulary.png';
-const sheetReady=new Promise((resolve,reject)=>{if(colorSheet.complete&&colorSheet.naturalWidth)resolve();else {colorSheet.onload=resolve;colorSheet.onerror=reject;}});
+const sheetCache=new Map();
+function loadSheet(src){if(!sheetCache.has(src)){const img=new Image();const ready=new Promise((resolve,reject)=>{img.onload=()=>resolve(img);img.onerror=reject;img.src=src;});sheetCache.set(src,ready);}return sheetCache.get(src);}
+async function drawWordOutline(ctx,index,w,h){const a=wordArtSpec(index),img=await loadSheet(a.src),cw=img.naturalWidth/5,ch=img.naturalHeight/a.rows;ctx.drawImage(img,a.x*cw,a.y*ch,cw,ch,0,0,w,h);}
 const canvas=$('#color-canvas'),paint=document.createElement('canvas'),outline=document.createElement('canvas');
 paint.width=outline.width=canvas.width;paint.height=outline.height=canvas.height;
 const ctx=canvas.getContext('2d'),pctx=paint.getContext('2d',{willReadFrequently:true}),octx=outline.getContext('2d',{willReadFrequently:true});
@@ -31,7 +32,7 @@ function savePaint(){
 function showColor(){
   editorEpoch++;colorReady=false;stroke=null;screen($('#color'));$('#color-gallery').hidden=false;$('#color-editor').hidden=true;$('#color-back').textContent='Trang chủ';
   const count=topics.reduce((n,t)=>n+t.words.filter((w,i)=>saved.learned.includes(t.id+':'+i)).length,0);
-  $('#color-count').textContent=count+'/15 tranh';
+  $('#color-count').textContent=count+'/'+totalWords+' tranh';
   $('#color-intro').innerHTML=count?'Chọn tranh bé đã học để tô nhé!':'<p>Học từ để mở khóa tranh tô màu!</p><button id="color-practice" class="primary">Luyện tập</button>';
   $('#color-practice')?.addEventListener('click',showPracticeTopics);
   const list=$('#color-list');list.replaceChildren();
@@ -65,10 +66,9 @@ async function openColor(ti,i){
   $('#color-gallery').hidden=true;$('#color-editor').hidden=false;$('#color-back').textContent='Tranh của bé';
   setGlyph($('#color-word'),colorWord);canvas.setAttribute('aria-label','Tô màu '+colorWord);$('#color-status').textContent='Đang mở tranh…';syncColorControls();
   try{
-    await sheetReady;if(epoch!==editorEpoch||activeView!=='color')return;
+    await loadSheet(wordArtSpec(ti*5+i).src);if(epoch!==editorEpoch||activeView!=='color')return;
     octx.clearRect(0,0,W,H);pctx.clearRect(0,0,W,H);
-    const cw=colorSheet.naturalWidth/5,ch=colorSheet.naturalHeight/3;
-    octx.drawImage(colorSheet,i*cw,ti*ch,cw,ch,0,0,W,H);makeBarrier();
+    await drawWordOutline(octx,ti*5+i,W,H);if(epoch!==editorEpoch||activeView!=='color')return;makeBarrier();
     if(colorArt[key]){
       const image=new Image();image.src=colorArt[key];
       try{await image.decode();if(epoch!==editorEpoch||activeView!=='color')return;pctx.drawImage(image,0,0,W,H);}catch{}

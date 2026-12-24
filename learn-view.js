@@ -15,7 +15,7 @@ function chartButton(text,style,description,activate){
 function readChart({word,phrase,detail}){
   const feedback=$('#learn-feedback');
   const displayed=document.createElement('span');displayed.className='tested-text';displayed.textContent=word;feedback.replaceChildren(displayed,document.createTextNode(' · '+detail));
-  readVietnamese(word,{guided:vocabularyRecordings.has(word),fallback:phrase,fragment:!vocabularyRecordings.has(word)});
+  readVietnamese(word,{guided:vocabularyRecordings.has(word),fallback:phrase});
 }
 
 const titleOnset=onset=>onset.charAt(0).toLocaleUpperCase('vi')+onset.slice(1);
